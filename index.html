@@ -212,7 +212,7 @@ function tile(p,idx){var c=E('article','card'),g=E('div','cg'),n=p.im.length,i=0
  function halt(){clearTimeout(tm);tm=null;bar.style.animation='none'}
  function sync(){if(n<2)return;if(seen&&!hov&&!busy()){if(!tm)tm=setTimeout(run,600+(idx%3)*1300)}else halt()}
  function run(){if(busy()){tm=setTimeout(run,1500);return}bar.style.animation='none';void bar.offsetWidth;bar.style.animation='bar '+D+'ms linear forwards';tm=setTimeout(function(){go(i+1);run()},D)}
- var bd=E('div','bd');bd.appendChild(E('h3','',p.ts||p.t));if(p.h)bd.appendChild(E('p','h',p.h));bd.appendChild(E('p','tt',p.c.slice(0,3).join(', ')));var gv=E('p','go','View project');gv.appendChild(E('i','','→'));bd.appendChild(gv);
+ var bd=E('div','bd');bd.appendChild(E('h3','',p.ts||p.t));if(p.h)bd.appendChild(E('p','h',p.h));bd.appendChild(E('p','tt',p.c.slice(0,3).join(', ')));var gv=E('p','go',(window.matchMedia&&matchMedia('(hover: none)').matches?'Tap':'Click')+' for project details');gv.appendChild(E('i','','→'));bd.appendChild(gv);
  c.appendChild(g);c.appendChild(bd);
  c.onclick=function(e){if(e.target.closest('a,button'))return;openCS(idx,c)};
  c.onkeydown=function(e){if(e.target===c&&(e.key=='Enter'||e.key==' ')){e.preventDefault();openCS(idx,c)}};
